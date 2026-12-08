@@ -3,7 +3,6 @@ package org.cuatrovientos.EjercicioTaquillaAsier;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.NoSuchElementException;
 import java.util.concurrent.Semaphore;
 
 public class ColaClientes {

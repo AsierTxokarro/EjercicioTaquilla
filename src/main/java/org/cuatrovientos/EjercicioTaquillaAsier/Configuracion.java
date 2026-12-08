@@ -6,7 +6,7 @@ public class Configuracion {
 	private static final int FACTOR_ACELERACION = 1000;
 
 	// Cine
-	public static final int NUM_ASIENTOS = 200;
+	public static int NUM_ASIENTOS = 200;
 	public static final int NUM_TAQUILLAS = 2;
 	public static final long DURACION_APERTURA_MILLIS = (30L * 60 * 1000) / FACTOR_ACELERACION;
 
