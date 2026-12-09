@@ -3,7 +3,7 @@ package org.cuatrovientos.EjercicioTaquillaAsier;
 public class Configuracion {
 	
 	
-	private static final int FACTOR_ACELERACION = 1000;
+	public static final int FACTOR_ACELERACION = 1000;
 
 	// Cine
 	public static int NUM_ASIENTOS = 200;

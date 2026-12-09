@@ -74,12 +74,46 @@ public class ColaClientes {
 			semaforo.release();
 		}
 	}
+	public int getNumeroConEntrada() throws InterruptedException {
+		semaforo.acquire();
+		try {
+			return this.clientesConEntrada.size();
+		} finally {
+			semaforo.release();
+		}
+	}
+
+	public int getNumeroSinEntrada() throws InterruptedException {
+		semaforo.acquire();
+		try {
+			return this.clientesSinEntrada.size();
+		} finally {
+			semaforo.release();
+		}
+	}
+
+	public int getNumeroRecibidos() throws InterruptedException {
+		semaforo.acquire();
+		try {
+			return this.clientesRecibidos.size();
+		} finally {
+			semaforo.release();
+		}
+	}
 
 	@Override
 	public String toString() {
-		return "ColaClientes [nombre=" + nombre + ", clientesRecibidos=" + clientesRecibidos + ", clientesEncolados="
-				+ clientesEncolados + ", clientesEnCurso=" + clientesEnCurso + ", clientesConEntrada="
-				+ clientesConEntrada + ", clientesSinEntrada=" + clientesSinEntrada + ", semaforo=" + semaforo + "]";
+		semaforo.acquireUninterruptibly();
+		try {
+			return "ColaClientes [nombre=" + nombre
+					+ ", recibidos=" + clientesRecibidos.size()
+					+ ", encolados=" + clientesEncolados.size()
+					+ ", enCurso=" + clientesEnCurso.size()
+					+ ", conEntrada=" + clientesConEntrada.size()
+					+ ", sinEntrada=" + clientesSinEntrada.size() + "]";
+		} finally {
+			semaforo.release();
+		}
 	}
 	
 	
